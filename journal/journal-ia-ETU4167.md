@@ -20,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 14h02 | Claude, Sonnet5.5 | Eviter que les remises ne se cumulent pas le plus fort gagne | Modifie |  Aucune | |e416329 |
-| 2 | | | | | | | |
+| 2 | 15h20 | Claude, Sonnet5.5 | Script pour la preuve de concurrence | gardee | | php concurrence.php: la 2e demande est refuse  | 9e6c15b |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
