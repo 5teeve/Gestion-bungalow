@@ -50,11 +50,20 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
-Flight::route('GET /', fn () => page());
+Flight::route('GET /', fn() => page());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
+Flight::route('POST /devis', function () {
+    $saisie = demande();
+    $resultat = Bungalows\Devis::evaluer(
+        Base::ouvrir(),
+        $saisie,
+        jourDuFormulaire()
+    );
+    page(['saisie' => $saisie, 'resultat' => $resultat]);
+});
 
 Flight::start();
