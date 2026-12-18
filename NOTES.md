@@ -60,6 +60,8 @@ Période 1	    | Période 2	        | Chevauchement ?
 
 4. Parce que la taxe n'est comptee que sur les 7 premières nuits (R11)
 
+7. Séquence : A vérifie, le bungalow est libre ; B vérifie, le bungalow est libre ; A insère ; B insère : deux réservations confirmées sur les mêmes nuits. `BEGIN IMMEDIATE` prend le verrou d'écriture avant la vérification : B ne peut pas commencer sa vérification (ou échoue tout de suite) tant que A n'a pas fait `COMMIT` ; après quoi B voit la réservation de A et la refuse.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
