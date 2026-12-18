@@ -66,4 +66,15 @@ Flight::route('POST /devis', function () {
     page(['saisie' => $saisie, 'resultat' => $resultat]);
 });
 
+// Enregistre la réservation, dans une transaction BEGIN IMMEDIATE (niveau 3, R15).
+Flight::route('POST /reserver', function () {
+    $saisie = demande();
+    $r = Reservation::reserver(Base::ouvrir(), $saisie, jourDuFormulaire());
+    if ($r['ok']) {
+        page(['message' => ['type' => 'ok', 'texte' => $r['message']]]);
+    } else {
+        page(['saisie' => $saisie, 'resultat' => ['erreurs' => $r['erreurs']]]);
+    }
+});
+
 Flight::start();
