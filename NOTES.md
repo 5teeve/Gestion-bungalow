@@ -56,6 +56,9 @@ Période 1	    | Période 2	        | Chevauchement ?
     - (4) le client 2 insère aussi sa reservation : deux reservations en meme temps. 
 `BEGIN IMMEDIATE` demande le verrou d'ecriture **dès le debut** de la transaction, avant la verification. Le client 2 ne peut pas commencer sa verification tant que le client 1 n'a pas fait `COMMIT` ; à ce moment il voit le bungalow occupe et refuse. Verification et insertion forment donc un seul bloc indivisible. Preuve dans `concurrence.php`.
 
+3. La deifference entre « non cumulable » et « non applicable » c'est que pour « non cumulable » la remise de fidelite exite mais elle ne peut pas etre additionnee a la remise de longue duree, une seul gagne mais pour « non applicable » il n'y a aucune remise de fidelite en haute saison
+
+4. Parce que la taxe n'est comptee que sur les 7 premières nuits (R11)
 
 ## Bogue le plus instructif
 
