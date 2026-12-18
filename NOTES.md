@@ -1,7 +1,7 @@
 # Notes du binôme
 
 **Binôme :** Steeve (A) et Mihaja (B)
-**Groupe / classe :**
+**Groupe / classe :** A / P18
 
 ## Répartition du travail
 
