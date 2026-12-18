@@ -18,8 +18,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | 13h30 | Gemini, Auto | Fonction pour verifier une date entre 2 date | gardeé |  | Verification pas encore possible | `d5226bb` |
-| 1 | | | | | | | |
+| 0 | 13h30 | Gemini, Auto | Fonction pour verifier une date entre 2 date | gardeé |  | Relecture | `d5226bb` |
+| 1 | 14h51 | Gemini, Auto | Comment gerer une transaction sqlite avec php | gardée |  | Relis et appouve | `0b146d3` |
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 
