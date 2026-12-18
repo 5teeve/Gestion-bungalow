@@ -5,6 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Annulation;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -64,6 +66,22 @@ Flight::route('POST /devis', function () {
         jourDuFormulaire()
     );
     page(['saisie' => $saisie, 'resultat' => $resultat]);
+});
+
+// Enregistre la réservation, dans une transaction BEGIN IMMEDIATE (niveau 3, R15).
+Flight::route('POST /reserver', function () {
+    $saisie = demande();
+    $r = Reservation::reserver(Base::ouvrir(), $saisie, jourDuFormulaire());
+    if ($r['ok']) {
+        page(['message' => ['type' => 'ok', 'texte' => $r['message']]]);
+    } else {
+        page(['saisie' => $saisie, 'resultat' => ['erreurs' => $r['erreurs']]]);
+    }
+});
+
+Flight::route('POST /annuler/@id', function (string $id) {
+    $r = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());
+    page(['message' => ['type' => $r['ok'] ? 'ok' : 'erreur', 'texte' => $r['message']]]);
 });
 
 Flight::start();
