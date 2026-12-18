@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RASOLOFONIRINA Eric Steven
+**Numéro étudiant :** ETU4130
+**Binôme avec :** RASOLOFOMAROMALALA Mihaja (ETU4167)
 
 ## Règle
 
