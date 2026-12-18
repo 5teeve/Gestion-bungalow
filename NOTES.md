@@ -45,6 +45,18 @@ Période 1	    | Période 2	        | Chevauchement ?
 
 2. Le client qui part libère le bungalow le matin et le suivant arrive l'après-midi : une nuit seulement les sépare, il n'y a aucune nuit en commun. Refuser cette arrivée laisserait un bungalow vide et ferait perdre une réservation à l'hôtel. Dans un hotels ordinaire des qu'un client libere une chambre le suivant peut directement rentrer apres le rangement. 
 
+5. **14 juillet contre 15 juillet, annulation à 13 jours.** Le 14 juillet est dans une saison moyenne : d'apres le tableau de decision precedent,  « 7 à 13 jours » est dans le 30 %. Le 15 juillet est de haute saison : les seuils sont doublés (R14) et 13 jours tombent dans « 4 à 13 jours », donc 70 %.
+
+6. **Pourquoi pas de `DELETE`.** Parce qu'elle perdra l'historique d'annulation. Informations perdus: la pénalité et la trace du séjour annulé.
+
+7. **Double réservation.** Séquence d'une double reservation : 
+    - (1) le client 1 vérifie la disponibilite : libre 
+    - (2) le client 2 verifie la disponibilite : libre aussi
+    - (3) le client 1 insère sa reservation 
+    - (4) le client 2 insère aussi sa reservation : deux reservations en meme temps. 
+`BEGIN IMMEDIATE` demande le verrou d'ecriture **dès le debut** de la transaction, avant la verification. Le client 2 ne peut pas commencer sa verification tant que le client 1 n'a pas fait `COMMIT` ; à ce moment il voit le bungalow occupe et refuse. Verification et insertion forment donc un seul bloc indivisible. Preuve dans `concurrence.php`.
+
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
