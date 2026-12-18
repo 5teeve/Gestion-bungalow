@@ -22,6 +22,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 12h20 | 1 | Reponse question 1 | eb9d54c | | |
 | 3 | 18/12 12h47 | 1 | Requete sql unique | b9d1e4b | PASS - refus"occupe" | les departs et arrives le meme jour ne se chevauche pas |
 | 4 | 18/12 14h07 | 2 | Ajout de remise | e416329 | BVanille  |
+| 5 | 18/12 14h41 | 2 | Ajout d'une facture | 702d8ec | Vanille, 10 → 13 février 2027, 2 adultes / 0 enfant | Le calcul utilise uniquement les trois nuits demandées |
 
 ## Relectures croisées
 

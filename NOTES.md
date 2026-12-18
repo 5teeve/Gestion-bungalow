@@ -42,6 +42,10 @@ Période 1	    | Période 2	        | Chevauchement ?
 
 2. Le client qui part libère le bungalow le matin et le suivant arrive l'après-midi : une nuit seulement les sépare, il n'y a aucune nuit en commun. Refuser cette arrivée laisserait un bungalow vide et ferait perdre une réservation à l'hôtel. Dans un hotels ordinaire des qu'un client libere une chambre le suivant peut directement rentrer apres le rangement. 
 
+3. La deifference entre « non cumulable » et « non applicable » c'est que pour « non cumulable » la remise de fidelite exite mais elle ne peut pas etre additionnee a la remise de longue duree, une seul gagne mais pour « non applicable » il n'y a aucune remise de fidelite en haute saison
+
+4. Parce que la taxe n'est comptee que sur les 7 premières nuits (R11)
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
