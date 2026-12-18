@@ -50,6 +50,24 @@ final class Annulation
             $remboursement = max(0, $verse - $penalite);
             $resteDu = max(0, $penalite - $verse);
 
+            // Suppression logique : la ligne reste, le statut change.
+            $up = $db->prepare(
+                "UPDATE reservation SET statut = 'ANNULEE', penalite = ?, remboursement = ?, annulee_le = ? WHERE id = ?"
+            );
+            $up->execute([$penalite, $remboursement, $jour, $id]);
+            $db->exec('COMMIT');
+            $termine = true;
+
+            $ar = fn (int $n): string => number_format($n, 0, ',', ' ') . ' Ar';
+            return [
+                'ok' => true,
+                'erreurs' => [],
+                'message' => "Réservation n° $id annulée ($jours jours avant l'arrivée, pénalité $pourcentage % = " . $ar($penalite)
+                    . '). Remboursement : ' . $ar($remboursement) . '. Reste dû : ' . $ar($resteDu) . '.',
+                'penalite' => $penalite,
+                'remboursement' => $remboursement,
+                'resteDu' => $resteDu,
+            ];
         } finally {
             if (!$termine) {
                 try {
