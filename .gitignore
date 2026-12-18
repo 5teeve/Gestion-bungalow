@@ -1,0 +1,15 @@
+/vendor/
+
+/data/*.sqlite
+/data/*.sqlite-journal
+/data/*.sqlite-wal
+/data/*.sqlite-shm
+
+.env
+.env.*
+
+# Éditeurs et système
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
