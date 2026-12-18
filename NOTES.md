@@ -1,6 +1,6 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
+**Binôme :** Steeve (A) et Mihaja (B)
 **Groupe / classe :**
 
 ## Répartition du travail
@@ -29,7 +29,13 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
+1. Reponse niveau 1(tableau a remplir):
+Période 1	    | Période 2	        | Chevauchement ?
+10 → 14 janvier	| 14 → 16 janvier	| Non
+10 → 14 janvier	| 13 → 15 janvier	| Oui
+10 → 20 janvier	| 12 → 13 janvier	| Oui
+10 → 12 janvier	| 10 → 12 janvier	| Oui
+
 2. 
 
 ## Bogue le plus instructif
