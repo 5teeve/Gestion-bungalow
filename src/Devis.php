@@ -33,9 +33,45 @@ final class Devis
             return self::refus($erreurs);
         }
 
+        // R5, R6 : détail des prix nuit par nuit.
+        $base = (int) $bungalow['prix_base'];
+        $detail = [];
+        $hauteSaison = false;
+        foreach ($nuits as $nuit) {
+            $detail[] = [$nuit, Tarif::prixNuit($base, $nuit)];
+            $hauteSaison = $hauteSaison || Saisons::estHaute($nuit);
+        }
+
+        // R8 à R12 : remise, taxe, total et acompte.
+        $sejoursTermines = Remises::sejoursTermines($db, (string) $demande['email'], $jour);
+        $facture = Facture::calculer(
+            $detail,
+            (int) $demande['adultes'],
+            $sejoursTermines,
+            $hauteSaison,
+            $arrivee,
+            $jour
+        );
+
+        $libelleRemise = $facture['pourcentage'] > 0
+            ? 'Remise ' . $facture['typeRemise'] . ' ' . $facture['pourcentage'] . ' %'
+            : 'Aucune remise';
+
         return [
             'erreurs' => [],
             'bungalow' => $bungalow,
+            'lignes' => [
+                ['Nombre de nuits', (string) $facture['nuits']],
+                ['Sous-total', $facture['sousTotal']],
+                [$libelleRemise, $facture['remise']],
+                ['Net', $facture['net']],
+                ['Taxe de séjour', $facture['taxe']],
+                ['Total', $facture['total']],
+                ['Acompte', $facture['acompte']],
+            ],
+            'detail' => $detail,
+            'reservable' => true,
+            'facture' => $facture,
         ];
     }
 
