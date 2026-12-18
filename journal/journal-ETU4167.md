@@ -26,6 +26,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12 15h10 | 3 | Ajout d'une reservation | 9e6c15b | Vanille, 1er → 4 avril 2027, 2 adultes, jour du 18 décembre 2026. Deux clients demandent simultanément les mêmes nuits - refus | Remarque : BEGIN IMMEDIATE bloque la seconde transaction dès le début, puis vérifie de nouveau la disponibilité : il empêche ainsi toute double réservation |
 | 7 | 18/12 15h20 | 3 | Ajout d'une route POST /reserver | 8d9e82c | | 
 | 8 | 18/12 15h28 | 3 | Ajout d'un petit script pour une concurrence | d633fcf |Avec le verrou une seule reservation est confirme en cas de demande simultanee | 
+| 9 | 18/12 15h58 | 2 | Correction du calcul de devis | aa4e29f | Vanille, 10 → 13 février 2027, 2 adultes, jour 18 décembre 2026 : PASS — 3 nuits, sous-total 576 000 Ar, taxe 12 000 Ar, acompte 173 000 Ar\ | Remarque : Le devis est maintenant calculé dans Devis::evaluer après les contrôles de validité, de disponibilité et de séjour minimal |
+
+
 
 ## Relectures croisées
 
@@ -33,7 +36,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | 40eb96a | code trop long | |
 | 2 | | | |
 | 3 | | | |
 
