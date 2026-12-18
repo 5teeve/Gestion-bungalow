@@ -7,7 +7,7 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
+| 1 | Validation de la demande (R1, R3, R4) : `Validation` | Disponibilité (R2) : `Disponibilite` |
 | 2 | | |
 | 3 | | |
 
