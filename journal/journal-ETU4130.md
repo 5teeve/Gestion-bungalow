@@ -18,7 +18,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | 18/12 12h02 | 1 | Ajout des validations (R1, R3, R4) | `40eb96a` | Aucune | |
-| 1 | | | | | | |
+| 1 | 18/12 13h15 | 1 | Fusion des validation avec la disponibilite (R1, R2, R3, R4) | 586abc3 | Bungalow: Ylang, Sejour: 10 → 13 février
+2027, Adults/enfants: 2/1; Bungalow: Vanille, Sejour: 10 → 13 février
+2027, Adults/enfants: 2/4; Bungalow: Vanille, Sejour: 30 fevier → 04 Mars
+2027, Adults/enfants: 2/ | Tous les resultats attendu sont correctes |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
@@ -36,6 +39,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | 586abc3 |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
