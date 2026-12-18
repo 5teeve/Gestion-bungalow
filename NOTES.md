@@ -7,15 +7,19 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | Validation de la demande (R1, R3, R4), route POST /devis. Branche niveau1-validation | Disponibilité (R2), requête SQL de chevauchement. Branche niveau1-disponibilite |
-| 2 | | |
-| 3 | | |
+| 1 | Validation de la demande (R1, R3, R4), route POST /devis. Branche niveau1-validation | Disponibilité (R2), requête SQL de chevauchement |
+| 2 | | R8 à R12 :remises, non-cumulable, fidélité (SQL sur courriel), taxe sur 7 nuits, acompte, Questions 3 et 4 |
+| 3 | | R15 : `BEGIN IMMEDIATE` avec `COMMIT` ou `ROLLBACK` dans tous les cas, route `POST /reserver`, `concurrence.php |
 
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 - Validation.php: implementation des R1, R3, R4 : dates valides, arrivée pas dans le passé, durée, adulte, capacité. Renvoie la liste des refus
 - Devis.php: Utilisation de validation, disponibilité, séjour minimal et calcul. Renvoie le tableau resultat affiché par la page
+- Disponibilites.php: Une seul requete sql utilise avec parametre lie, reservation, fermerture: meme bornes, ajout d'une option ignorer reservation
+- Remises.php: R8 a R12 : remise, nombre de sejour termine d'un client, non-cumulable, taxe et acompte
+- (modif) Devis.php: Brancher avec 'Devis::evaluer'
+- Reservation.php: ajout d'une methode reserver 
 
 ## Cas limites repérés (au moins 5)
 
@@ -59,8 +63,6 @@ Période 1	    | Période 2	        | Chevauchement ?
 3. La deifference entre « non cumulable » et « non applicable » c'est que pour « non cumulable » la remise de fidelite exite mais elle ne peut pas etre additionnee a la remise de longue duree, une seul gagne mais pour « non applicable » il n'y a aucune remise de fidelite en haute saison
 
 4. Parce que la taxe n'est comptee que sur les 7 premières nuits (R11)
-
-7. Séquence : A vérifie, le bungalow est libre ; B vérifie, le bungalow est libre ; A insère ; B insère : deux réservations confirmées sur les mêmes nuits. `BEGIN IMMEDIATE` prend le verrou d'écriture avant la vérification : B ne peut pas commencer sa vérification (ou échoue tout de suite) tant que A n'a pas fait `COMMIT` ; après quoi B voit la réservation de A et la refuse.
 
 ## Bogue le plus instructif
 
