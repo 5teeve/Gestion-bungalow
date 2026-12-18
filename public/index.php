@@ -76,6 +76,8 @@ Flight::route('POST /reserver', function () {
     } else {
         page(['saisie' => $saisie, 'resultat' => ['erreurs' => $r['erreurs']]]);
     }
+});
+
 Flight::route('POST /annuler/@id', function (string $id) {
     $r = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());
     page(['message' => ['type' => $r['ok'] ? 'ok' : 'erreur', 'texte' => $r['message']]]);
