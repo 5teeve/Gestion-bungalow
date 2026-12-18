@@ -25,6 +25,7 @@ final class Annulation
             return self::refus('La date du jour est invalide (format AAAA-MM-JJ).');
         }
 
+        $db->exec('BEGIN IMMEDIATE');
         $termine = false;
         try {
             $st = $db->prepare('SELECT * FROM reservation WHERE id = ?');
@@ -39,6 +40,16 @@ final class Annulation
             if ($jour >= $r['depart']) {
                 return self::refus("Annulation impossible : la date d'annulation est égale ou postérieure au départ (séjour terminé).");
             }
+
+            $jours = Dates::ecartJours($jour, $r['arrivee']); // négatif si l'arrivée est dépassée
+            // R14 : seule la nuit d'arrivée décide de la saison.
+            $pourcentage = self::pourcentage($jours, Saison::estHaute($r['arrivee']));
+            $net = (int) $r['net'];
+            $verse = (int) $r['verse'];
+            $penalite = intdiv($net * $pourcentage + 50, 100);
+            $remboursement = max(0, $verse - $penalite);
+            $resteDu = max(0, $penalite - $verse);
+
         } finally {
             if (!$termine) {
                 try {
