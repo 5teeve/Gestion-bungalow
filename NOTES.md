@@ -1,7 +1,7 @@
 # Notes du binôme
 
 **Binôme :** Steven RASOLOFONIRINA (A) et Mihaja RASOLOFOHARIMALALA (B)
-**Groupe / classe :**
+**Groupe / classe :** A / S5
 
 ## Répartition du travail
 
