@@ -24,7 +24,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 2027, Adults/enfants: 2/ | Tous les resultats attendu sont correctes |
 | 2 | 18/12 14h35 | 2 | Prix specifique des saisons | 9895a6b | Bungalow: Ylang, Sejour: 04 → 07 février
 2027, Adults/enfants: 2/0; | Aucune resultat ne s'affiche, correction en cours |
-| 3 | | | | | | |
+| 3 | 18/12 15h20 | 3 | Annulation | 223d334 | Bungalow: Ylang, Nom: Rakoto, Sejour: 10 → 14 janvier 
+2027, Adults/enfants: 2/0; Date du jour: 27/12/2026 | Aucune |
 
 ## Relectures croisées
 

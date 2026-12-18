@@ -43,7 +43,7 @@ final class Annulation
 
             $jours = Dates::ecartJours($jour, $r['arrivee']); // négatif si l'arrivée est dépassée
             // R14 : seule la nuit d'arrivée décide de la saison.
-            $pourcentage = self::pourcentage($jours, Saison::estHaute($r['arrivee']));
+            $pourcentage = self::pourcentage($jours, Saisons::estHaute($r['arrivee']));
             $net = (int) $r['net'];
             $verse = (int) $r['verse'];
             $penalite = intdiv($net * $pourcentage + 50, 100);
