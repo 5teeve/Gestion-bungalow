@@ -19,6 +19,36 @@ final class Annulation
         return $jours >= $s2 ? 70 : 100;
     }
 
+    public static function annuler(PDO $db, int $id, string $jour): array
+    {
+        if (Dates::lire($jour) === null) {
+            return self::refus('La date du jour est invalide (format AAAA-MM-JJ).');
+        }
+
+        $termine = false;
+        try {
+            $st = $db->prepare('SELECT * FROM reservation WHERE id = ?');
+            $st->execute([$id]);
+            $r = $st->fetch();
+            if (!$r) {
+                return self::refus('Réservation inconnue.');
+            }
+            if ($r['statut'] === 'ANNULEE') {
+                return self::refus('Cette réservation est déjà annulée.');
+            }
+            if ($jour >= $r['depart']) {
+                return self::refus("Annulation impossible : la date d'annulation est égale ou postérieure au départ (séjour terminé).");
+            }
+        } finally {
+            if (!$termine) {
+                try {
+                    $db->exec('ROLLBACK');
+                } catch (\Throwable) {
+                }
+            }
+        }
+    }
+
     private static function refus(string $texte): array
     {
         return ['ok' => false, 'erreurs' => [$texte], 'message' => $texte, 'penalite' => 0, 'remboursement' => 0, 'resteDu' => 0];
